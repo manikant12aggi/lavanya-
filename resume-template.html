@@ -6,12 +6,16 @@
   <title>ATS Resume Template — Lavanya Sachan</title>
   <style>
     * { box-sizing: border-box; }
+    @page {
+      size: A4;
+      margin: 0.45in;
+    }
     body {
       margin: 0;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 11pt;
-      line-height: 1.45;
+      font-size: 10pt;
+      line-height: 1.38;
       color: #111827;
       background: #f3f4f6;
     }
@@ -19,17 +23,24 @@
       max-width: 800px;
       margin: 0 auto 1rem;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
       background: #ffffff;
       padding: 0.75rem 1rem;
       border-radius: 8px;
       border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
     .toolbar button, .toolbar a {
-      padding: 0.5rem 1rem;
-      font-size: 0.9rem;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.875rem;
       font-weight: 600;
       border-radius: 6px;
       border: 1px solid #111827;
@@ -46,55 +57,130 @@
       max-width: 800px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 2.25rem 2.5rem;
+      padding: 1.75rem 2.1rem;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
     header {
       border-bottom: 2px solid #111827;
-      padding-bottom: 0.65rem;
-      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
     }
     h1 {
-      margin: 0 0 0.25rem;
-      font-size: 20pt;
+      margin: 0 0 0.18rem;
+      font-size: 18pt;
       letter-spacing: 0.02em;
+      color: #111827;
     }
     .subtitle {
-      margin: 0 0 0.35rem;
+      margin: 0 0 0.25rem;
+      font-size: 10.5pt;
       font-weight: 600;
       color: #374151;
     }
     .contact-line {
       margin: 0;
-      font-size: 10pt;
-      color: #4b5563;
+      font-size: 9.2pt;
+      color: #374151;
+      overflow-wrap: anywhere;
+    }
+    .contact-line a {
+      color: #111827;
+      text-decoration: none;
+    }
+    .contact-line a:hover {
+      text-decoration: underline;
     }
     section {
-      margin-bottom: 1rem;
+      margin-bottom: 0.72rem;
+    }
+    section:last-child {
+      margin-bottom: 0;
     }
     h2 {
-      margin: 0 0 0.45rem;
-      font-size: 11.5pt;
+      margin: 0 0 0.35rem;
+      font-size: 10.5pt;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       border-bottom: 1px solid #d1d5db;
-      padding-bottom: 0.2rem;
+      padding-bottom: 0.15rem;
+      color: #111827;
     }
-    p { margin: 0 0 0.45rem; }
-    ul { margin: 0.25rem 0 0.5rem 1.2rem; padding: 0; }
-    li { margin-bottom: 0.25rem; }
-    .muted { color: #6b7280; font-style: italic; }
+    .entry {
+      margin-bottom: 0.45rem;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+    }
+    .entry-title {
+      font-weight: 700;
+      color: #111827;
+    }
+    .entry-meta {
+      font-size: 9.2pt;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .entry-sub {
+      margin: 0.08rem 0 0.2rem;
+      font-size: 9.5pt;
+      color: #374151;
+    }
+    .entry-sub a {
+      color: #111827;
+    }
+    p {
+      margin: 0 0 0.28rem;
+    }
+    ul {
+      margin: 0.15rem 0 0.3rem 1.15rem;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 0.15rem;
+    }
+    .muted {
+      color: #6b7280;
+      font-style: italic;
+    }
+    @media (max-width: 600px) {
+      .page {
+        padding: 1.25rem 1rem;
+      }
+      .entry-head {
+        flex-direction: column;
+      }
+    }
     @media print {
-      body { background: #ffffff; padding: 0; }
-      .toolbar { display: none; }
-      .page { box-shadow: none; padding: 0.5in; max-width: 100%; }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .page {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      a {
+        color: #111827;
+        text-decoration: none;
+      }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
     <span>ATS-Friendly Single-Page Resume Template</span>
-    <div style="display: flex; gap: 0.5rem;">
+    <div class="toolbar-actions">
       <a href="index.html#resume">Back to Portfolio</a>
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
     </div>
@@ -110,48 +196,131 @@
       if (!data || !root) return;
 
       function esc(str) {
-        return String(str || '')
+        return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
 
-      var contacts = [];
-      if (data.social.email) contacts.push(esc(data.social.email));
-      if (data.social.phone) contacts.push('Phone: ' + esc(data.social.phone));
-      if (data.social.linkedin) contacts.push('LinkedIn: ' + esc(data.social.linkedin));
-      if (data.social.github) contacts.push('GitHub: ' + esc(data.social.github));
+      function isRealValue(val) {
+        return Boolean(val && typeof val === 'string' && !/to be updated/i.test(val.trim()));
+      }
 
-      var eduHtml = data.education.map(function (ed) {
+      function isValidUrl(url) {
+        return Boolean(url && typeof url === 'string' && /^https?:\/\//i.test(url.trim()));
+      }
+
+      var contacts = [];
+      if (data.social.email) {
+        contacts.push('<a href="mailto:' + esc(data.social.email) + '">' + esc(data.social.email) + '</a>');
+      }
+      if (data.social.phone) {
+        var cleanPhone = data.social.phone.replace(/[^\d+]/g, '');
+        contacts.push('Phone: <a href="tel:' + esc(cleanPhone) + '">' + esc(data.social.phone) + '</a>');
+      }
+      if (isValidUrl(data.social.linkedin)) {
+        contacts.push('LinkedIn: <a href="' + esc(data.social.linkedin) + '" target="_blank" rel="noopener noreferrer">' + esc(data.social.linkedin) + '</a>');
+      }
+      if (isValidUrl(data.social.github)) {
+        contacts.push('GitHub: <a href="' + esc(data.social.github) + '" target="_blank" rel="noopener noreferrer">' + esc(data.social.github) + '</a>');
+      }
+
+      var eduHtml = (data.education || []).map(function (ed) {
+        var instParts = [];
+        if (isRealValue(ed.institution)) instParts.push(esc(ed.institution));
+        if (isRealValue(ed.university)) instParts.push(esc(ed.university));
         return (
-          '<p><strong>' + esc(ed.degree) + '</strong> — ' + esc(ed.institution) +
-          (ed.university ? ' (' + esc(ed.university) + ')' : '') +
-          ' (Batch ' + esc(ed.batch) + ', ' + esc(ed.status) + ')</p>' +
-          '<p>Relevant Coursework: ' + esc(ed.coursework.join(', ')) + '</p>'
+          '<div class="entry">' +
+            '<div class="entry-head">' +
+              '<span class="entry-title">' + esc(ed.degree) + '</span>' +
+              '<span class="entry-meta">Batch ' + esc(ed.batch) + ' | ' + esc(ed.status) + '</span>' +
+            '</div>' +
+            (instParts.length ? '<p class="entry-sub">' + instParts.join(' — ') + '</p>' : '') +
+            '<p><strong>Relevant Coursework:</strong> ' + esc((ed.coursework || []).join(', ')) + '</p>' +
+          '</div>'
         );
       }).join('');
 
-      var skillsHtml = '<ul>' + data.skills.map(function (cat) {
+      var skillsHtml = '<ul>' + (data.skills || []).map(function (cat) {
         return '<li><strong>' + esc(cat.category) + ':</strong> ' +
-          esc(cat.items.map(function (i) { return i.name; }).join(', ')) + '</li>';
+          esc((cat.items || []).map(function (i) { return i.name; }).join(', ')) + '</li>';
       }).join('') + '</ul>';
 
-      var hackHtml = '<ul>' + data.hackathons.map(function (h) {
-        return '<li><strong>' + esc(h.label) + ': ' + esc(h.name) + '</strong> (' + esc(h.year) + ')' +
-          ' — Project: ' + esc(h.projectName) + ' | Role: ' + esc(h.role) + ' | Achievement: ' + esc(h.achievement) + '</li>';
-      }).join('') + '</ul>';
+      var realProjects = (data.projects || []).filter(function (p) { return !p.placeholder; });
+      var projHtml = realProjects.length
+        ? realProjects.map(function (p) {
+            var links = [];
+            if (isValidUrl(p.githubUrl)) {
+              links.push('GitHub: <a href="' + esc(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(p.githubUrl) + '</a>');
+            }
+            if (isValidUrl(p.demoUrl)) {
+              links.push('Live: <a href="' + esc(p.demoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(p.demoUrl) + '</a>');
+            }
+            var features = (p.features || []).map(function (f) {
+              return '<li>' + esc(f) + '</li>';
+            }).join('');
+            return (
+              '<div class="entry">' +
+                '<div class="entry-head">' +
+                  '<span class="entry-title">' + esc(p.title) + '</span>' +
+                  '<span class="entry-meta">' + esc((p.technologies || []).join(', ')) + '</span>' +
+                '</div>' +
+                (links.length ? '<p class="entry-sub">' + links.join(' | ') + '</p>' : '') +
+                '<p>' + esc(p.description) + '</p>' +
+                (features ? '<ul>' + features + '</ul>' : '') +
+              '</div>'
+            );
+          }).join('')
+        : '<p class="muted">Projects to be updated.</p>';
 
-      var projHtml = '<ul>' + data.projects.map(function (p) {
-        return '<li><strong>' + esc(p.title) + '</strong> — ' + esc(p.description) +
-          ' (Tech: ' + esc(p.technologies.join(', ')) + ')</li>';
-      }).join('') + '</ul>';
+      var expItems = (data.experience && data.experience.items) ? data.experience.items : [];
+      var expHtml = expItems.length
+        ? expItems.map(function (item) {
+            var orgLine = esc(item.organization);
+            if (isRealValue(item.institution)) {
+              orgLine += ' — ' + esc(item.institution);
+            }
+            if (item.experienceType) {
+              orgLine += ' (' + esc(item.experienceType) + ')';
+            }
+            var resp = (item.responsibilities || []).map(function (r) {
+              return '<li>' + esc(r) + '</li>';
+            }).join('');
+            return (
+              '<div class="entry">' +
+                '<div class="entry-head">' +
+                  '<span class="entry-title">' + esc(item.position) + ' — ' + orgLine + '</span>' +
+                  (isRealValue(item.date) ? '<span class="entry-meta">' + esc(item.date) + '</span>' : '') +
+                '</div>' +
+                '<p>' + esc(item.description) + '</p>' +
+                (resp ? '<ul>' + resp + '</ul>' : '') +
+              '</div>'
+            );
+          }).join('')
+        : '';
 
-      var certHtml = data.certificates.length
-        ? '<ul>' + data.certificates.map(function (c) {
-            return '<li>' + esc(c.title) + ' — ' + esc(c.issuer) + ' (' + esc(c.date) + ')</li>';
+      var realHackathons = (data.hackathons || []).filter(function (h) { return !h.placeholder; });
+      var hackSectionHtml = realHackathons.length
+        ? '<section><h2>Hackathon Experience</h2><ul>' + realHackathons.map(function (h) {
+            return '<li><strong>' + esc(h.name) + '</strong> (' + esc(h.year) + ') — ' +
+              esc(h.projectName) + ' | ' + esc(h.role) + ' | ' + esc(h.achievement) + '</li>';
+          }).join('') + '</ul></section>'
+        : '';
+
+      var certs = data.certificates || [];
+      var certHtml = certs.length
+        ? '<ul>' + certs.map(function (c) {
+            return '<li><strong>' + esc(c.title) + '</strong> — ' + esc(c.issuer) + ' (' + esc(c.date) + ')' +
+              (c.description ? ': ' + esc(c.description) : '') + '</li>';
           }).join('') + '</ul>'
         : '<p class="muted">Certificates &amp; achievements to be updated.</p>';
+
+      var interestsHtml = (data.interests && data.interests.length)
+        ? '<section><h2>Areas of Interest</h2><p>' +
+          esc(data.interests.map(function (i) { return i.title; }).join(', ')) +
+          '</p></section>'
+        : '';
 
       root.innerHTML =
         '<header>' +
@@ -162,9 +331,11 @@
         '<section><h2>Professional Summary</h2><p>' + esc(data.resume.professionalSummary) + '</p></section>' +
         '<section><h2>Education</h2>' + eduHtml + '</section>' +
         '<section><h2>Technical Skills</h2>' + skillsHtml + '</section>' +
-        '<section><h2>Hackathon Experience</h2>' + hackHtml + '</section>' +
         '<section><h2>Projects</h2>' + projHtml + '</section>' +
-        '<section><h2>Certifications &amp; Achievements</h2>' + certHtml + '</section>';
+        (expHtml ? '<section><h2>Experience &amp; Leadership</h2>' + expHtml + '</section>' : '') +
+        hackSectionHtml +
+        '<section><h2>Certifications &amp; Achievements</h2>' + certHtml + '</section>' +
+        interestsHtml;
     })();
   </script>
 </body>

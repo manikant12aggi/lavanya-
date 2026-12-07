@@ -402,7 +402,7 @@ window.SITE_CONTENT = {
     pdfPath: "",
     downloadFileName: "Lavanya_Sachan_Resume.pdf",
     professionalSummary:
-      "Motivated BCA student (Batch 2025 - 28) and aspiring software developer with a foundation in C, C++, Java, Python, HTML, CSS, JavaScript, and MySQL, complemented by two collaborative hackathon experiences."
+      "Motivated BCA student (Batch 2025 - 28) at PSIT College of Higher Education (CSJMU) and aspiring software developer with a foundation in C, C++, Java, Python, HTML, CSS, JavaScript, and MySQL. Experienced in creative leadership with Logix Club and Catalyst Crew, and Build With Bharat 2.0 National-Level Hackathon Semi-Finalist."
   },
 
   contact: {

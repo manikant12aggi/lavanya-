@@ -592,11 +592,17 @@
       '</article>' +
 
       '<article class="glass-card resume-block reveal">' +
-      '<h3 class="resume-block__title">Hackathons, Projects &amp; Certifications</h3>' +
-      '<p style="font-size: var(--text-sm); margin-bottom: 0.4rem;"><strong>Hackathons:</strong> ' + data.hackathons.length + ' verified participations</p>' +
-      '<p style="font-size: var(--text-sm); margin-bottom: 0.4rem;"><strong>Projects:</strong> ' + (data.projects ? data.projects.length : 0) + ' project slots listed</p>' +
+      '<h3 class="resume-block__title">Leadership, Projects &amp; Certifications</h3>' +
+      '<p style="font-size: var(--text-sm); margin-bottom: 0.4rem;"><strong>Leadership:</strong> ' +
+      ((data.experience && data.experience.items && data.experience.items.length)
+        ? esc(data.experience.items.map(function (i) { return i.position + ' (' + i.organization + ')'; }).join(', '))
+        : 'Pending') + '</p>' +
+      '<p style="font-size: var(--text-sm); margin-bottom: 0.4rem;"><strong>Projects:</strong> ' +
+      ((data.projects && data.projects.length)
+        ? esc(data.projects.map(function (p) { return p.title; }).join(', '))
+        : 'Pending') + '</p>' +
       '<p style="font-size: var(--text-sm); margin: 0;"><strong>Certifications:</strong> ' +
-      (data.certificates.length ? data.certificates.length + ' entries' : 'Pending upload') + '</p>' +
+      (data.certificates.length ? data.certificates.length + ' verified entries' : 'Pending upload') + '</p>' +
       '</article>';
   }
 
