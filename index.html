@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavanya Sachan | BCA Student &amp; Aspiring Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Lavanya Sachan (BCA Batch 2025 - 28) — Turning Ideas Into Innovation Through Code. Explore skills, hackathon experiences, achievements, and resume."
+  >
+  <meta name="author" content="Lavanya Sachan">
+  <meta name="theme-color" content="#090614">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lavanya Sachan | BCA Student &amp; Aspiring Software Developer">
+  <meta
+    property="og:description"
+    content="Turning Ideas Into Innovation Through Code. Explore skills, hackathon experiences, achievements, and resume."
+  >
+  <meta property="og:image" content="assets/images/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lavanya Sachan | Portfolio">
+  <meta name="twitter:description" content="Turning Ideas Into Innovation Through Code.">
+  <meta name="twitter:image" content="assets/images/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preload" as="image" href="assets/images/lavanya-profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Early Theme Initialization (avoids flash of wrong theme) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ls-portfolio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json" id="person-schema"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#home" aria-label="Lavanya Sachan Home">
+        <span class="brand__mark" aria-hidden="true">LS</span>
+        <span>Lavanya Sachan</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a class="nav-link is-active" href="#home" data-nav-target="home">Home</a>
+        <a class="nav-link" href="#about" data-nav-target="about">About</a>
+        <a class="nav-link" href="#education" data-nav-target="education">Education</a>
+        <a class="nav-link" href="#skills" data-nav-target="skills">Skills</a>
+        <a class="nav-link" href="#projects" data-nav-target="projects">Projects</a>
+        <a class="nav-link" href="#achievements" data-nav-target="achievements">Achievements</a>
+        <a class="nav-link" href="#resume" data-nav-target="resume">Resume</a>
+        <a class="nav-link" href="#contact" data-nav-target="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle dark/light theme"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-open-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span id="menu-open-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" data-drawer-close></div>
+    <div
+      class="mobile-drawer__panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation"
+    >
+      <div class="mobile-drawer__header">
+        <span class="brand">
+          <span class="brand__mark" aria-hidden="true">LS</span>
+          <span>Lavanya Sachan</span>
+        </span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="menu-close-btn"
+          aria-label="Close navigation menu"
+        >
+          <span id="menu-close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation Links">
+        <a class="nav-link" href="#home" data-nav-target="home">Home</a>
+        <a class="nav-link" href="#about" data-nav-target="about">About</a>
+        <a class="nav-link" href="#education" data-nav-target="education">Education</a>
+        <a class="nav-link" href="#skills" data-nav-target="skills">Skills</a>
+        <a class="nav-link" href="#projects" data-nav-target="projects">Projects</a>
+        <a class="nav-link" href="#achievements" data-nav-target="achievements">Achievements</a>
+        <a class="nav-link" href="#resume" data-nav-target="resume">Resume</a>
+        <a class="nav-link" href="#contact" data-nav-target="contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid-bg"></div>
+        <div class="hero__orb hero__orb--purple"></div>
+        <div class="hero__orb hero__orb--cyan"></div>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__meta-row">
+            <span class="badge badge--cyan" id="hero-batch-badge">Batch 2025 - 28</span>
+            <span class="badge" id="hero-hackathons-badge">2 Hackathon Participations</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-heading">
+            <span class="gradient-text" id="hero-name">Lavanya Sachan</span>
+          </h1>
+
+          <p class="hero__role" id="hero-role">BCA Student | Aspiring Software Developer</p>
+
+          <div class="hero__typing-row" aria-live="polite">
+            <span aria-hidden="true">&gt;_</span>
+            <span id="typing-text">BCA Student</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero__tagline" id="hero-tagline">
+            Turning Ideas Into Innovation Through Code.
+          </p>
+
+          <p class="hero__intro" id="hero-intro"></p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects" id="hero-explore-btn">
+              <span>Explore My Work</span>
+              <span id="hero-explore-icon" aria-hidden="true"></span>
+            </a>
+
+            <span class="tooltip-wrap" id="hero-resume-wrap">
+              <a
+                class="btn btn--secondary"
+                id="hero-resume-btn"
+                href="#resume"
+                aria-disabled="true"
+              >
+                <span id="hero-resume-icon" aria-hidden="true"></span>
+                <span>Download Resume</span>
+              </a>
+            </span>
+          </div>
+
+          <div class="social-row" id="hero-social-row" aria-label="Social Links"></div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="glass-card profile-frame">
+            <div class="profile-frame__media" id="hero-photo-container"></div>
+            <figcaption class="profile-frame__caption">
+              <span>Lavanya Sachan</span>
+              <span>BCA &bull; Batch 2025 - 28</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section class="section section--alt" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">02 &bull; About Me</span>
+          <h2 class="section__title" id="about-heading">
+            Curious Mind, <span class="gradient-text">Builder at Heart</span>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card profile-frame reveal">
+            <div class="profile-frame__media" id="about-photo-container"></div>
+            <div class="profile-frame__caption">
+              <span>BCA Student</span>
+              <span>Aspiring Software Developer</span>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <blockquote class="about-statement glass-card" id="about-personal-statement"></blockquote>
+            <div id="about-details-container"></div>
+            <div class="info-cards-grid" id="about-info-cards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Education Section -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">03 &bull; Education</span>
+          <h2 class="section__title" id="education-heading">
+            Academic <span class="gradient-text">Foundation</span>
+          </h2>
+          <p class="section__subtitle">
+            Building core computer science knowledge and structured problem-solving skills.
+          </p>
+        </div>
+
+        <div class="timeline" id="education-timeline"></div>
+      </div>
+    </section>
+
+    <!-- 4. Technical Skills Section -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">04 &bull; Technical Skills</span>
+          <h2 class="section__title" id="skills-heading">
+            Tools, Languages &amp; <span class="gradient-text">Capabilities</span>
+          </h2>
+          <p class="section__subtitle">
+            Core programming languages, web technologies, databases, developer tools, and collaborative strengths.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">05 &bull; Projects</span>
+          <h2 class="section__title" id="projects-heading">
+            Featured <span class="gradient-text">Builds &amp; Slots</span>
+          </h2>
+          <p class="section__subtitle">
+            Explore projects by category. Editable placeholder slots are clearly marked until completed builds are added.
+          </p>
+        </div>
+
+        <div
+          class="filter-bar"
+          id="project-filters"
+          role="tablist"
+          aria-label="Filter projects by category"
+        ></div>
+
+        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. Certifications & Achievements Section -->
+    <section class="section section--alt" id="achievements" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">06 &bull; Certifications &amp; Achievements</span>
+          <h2 class="section__title" id="achievements-heading">
+            Verified <span class="gradient-text">Milestones &amp; Credentials</span>
+          </h2>
+          <p class="section__subtitle">
+            Certificates, workshops, hackathon participation records, and academic honors as supplied.
+          </p>
+        </div>
+
+        <div
+          class="filter-bar"
+          id="cert-filters"
+          role="tablist"
+          aria-label="Filter certificates by category"
+        ></div>
+
+        <div id="certs-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 7. Experience & Leadership Section -->
+    <section class="section" id="experience" aria-labelledby="experience-heading" data-nav-group="achievements">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">07 &bull; Experience &amp; Leadership</span>
+          <h2 class="section__title section__title--with-icon" id="experience-heading">
+            <span class="icon-box" id="experience-heading-icon" aria-hidden="true"></span>
+            <span>Experience &amp; <span class="gradient-text">Leadership</span></span>
+          </h2>
+          <p class="section__subtitle" id="experience-subtitle">
+            Creativity, Leadership, and Collaboration – Turning Ideas into Impact.
+          </p>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- 8. My Interests Section -->
+    <section class="section section--alt" id="interests" aria-labelledby="interests-heading" data-nav-group="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">08 &bull; My Interests</span>
+          <h2 class="section__title" id="interests-heading">
+            Areas That <span class="gradient-text">Inspire Me</span>
+          </h2>
+        </div>
+
+        <div class="interests-grid" id="interests-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. My Learning Journey Section -->
+    <section class="section" id="journey" aria-labelledby="journey-heading" data-nav-group="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">09 &bull; My Learning Journey</span>
+          <h2 class="section__title" id="journey-heading">
+            Step-by-Step <span class="gradient-text">Growth Timeline</span>
+          </h2>
+          <p class="section__subtitle">
+            Select any milestone to explore my learning progression and focus areas.
+          </p>
+        </div>
+
+        <div class="timeline" id="journey-timeline"></div>
+      </div>
+    </section>
+
+    <!-- 10. Resume Section -->
+    <section class="section section--alt" id="resume" aria-labelledby="resume-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">10 &bull; Resume</span>
+          <h2 class="section__title" id="resume-heading">
+            Resume &amp; <span class="gradient-text">Profile Summary</span>
+          </h2>
+          <p class="section__subtitle">
+            All summary blocks below pull directly from the same verified portfolio data source.
+          </p>
+        </div>
+
+        <div class="resume-actions-bar reveal" id="resume-actions-bar"></div>
+
+        <div class="resume-summary-grid" id="resume-summary-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">11 &bull; Contact</span>
+          <h2 class="section__title" id="contact-heading">
+            Let's <span class="gradient-text">Connect</span>
+          </h2>
+          <p class="section__subtitle" id="contact-message"></p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info-card reveal">
+            <h3>Direct Channels</h3>
+            <p>
+              Connect directly through available channels below or send a message using the form.
+            </p>
+            <div class="contact-links-list" id="contact-links-list"></div>
+          </div>
+
+          <div class="glass-card contact-form-card reveal">
+            <h3>Send a Message</h3>
+            <form id="contact-form" class="form-grid" novalidate>
+              <!-- Honeypot field for spam protection (CON-6) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="contact-website">Leave this field blank</label>
+                <input
+                  type="text"
+                  id="contact-website"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-name">Full Name</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="name"
+                  placeholder="Enter your full name"
+                  aria-describedby="error-name"
+                >
+                <span class="form-error" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-email">Email Address</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  required
+                  maxlength="120"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  aria-describedby="error-email"
+                >
+                <span class="form-error" id="error-email" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-subject">Subject</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  required
+                  minlength="3"
+                  maxlength="120"
+                  placeholder="Internship, hackathon collaboration, or project inquiry"
+                  aria-describedby="error-subject"
+                >
+                <span class="form-error" id="error-subject" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-message-input">Message</label>
+                <textarea
+                  class="form-textarea"
+                  id="contact-message-input"
+                  name="message"
+                  rows="5"
+                  required
+                  minlength="10"
+                  maxlength="2000"
+                  placeholder="Write your message here..."
+                  aria-describedby="error-message"
+                ></textarea>
+                <span class="form-error" id="error-message" role="alert"></span>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--primary" id="contact-submit-btn">
+                  <span>Let's Connect</span>
+                  <span id="contact-submit-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div id="contact-form-status" aria-live="polite"></div>
+
+              <p class="text-xs" style="color: var(--text-muted); font-size: var(--text-xs);">
+                Privacy note: No personal data is stored beyond what is needed to deliver your message.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 style="font-size: var(--text-xl); margin-bottom: 0.35rem;" id="footer-name">
+            Lavanya Sachan
+          </h2>
+          <p style="font-weight: 600; color: var(--accent-cyan-text); margin-bottom: 0.5rem;" id="footer-role">
+            BCA Student | Batch 2025 - 28
+          </p>
+          <p id="footer-tagline">
+            Designed with creativity, powered by curiosity, and built with passion.
+          </p>
+        </div>
+
+        <nav aria-label="Footer Quick Links">
+          <h3 style="font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
+            Quick Links
+          </h3>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+
+        <div>
+          <div class="social-row" id="footer-social-row" style="margin-bottom: 1rem;"></div>
+          <a class="btn btn--secondary btn--sm" href="#top" id="back-to-top-btn">
+            <span id="back-to-top-icon" aria-hidden="true"></span>
+            <span>Back to Top</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Lavanya Sachan. All rights reserved.</p>
+        <p>Built with HTML, CSS &amp; JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal (Project details) -->
+  <div class="modal" id="detail-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close="detail-modal"></div>
+    <div
+      class="modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
+      <div class="modal__header">
+        <div>
+          <span class="badge" id="detail-modal-badge">Project</span>
+          <h2 id="detail-modal-title" style="margin-top: 0.5rem;">Title</h2>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-modal-close="detail-modal"
+          aria-label="Close details dialog"
+        >
+          <span data-close-icon aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal (Certificates) -->
+  <div class="modal" id="lightbox-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close="lightbox-modal"></div>
+    <div
+      class="modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <div class="modal__header">
+        <h2 id="lightbox-title">Image Preview</h2>
+        <button
+          type="button"
+          class="icon-btn"
+          data-modal-close="lightbox-modal"
+          aria-label="Close image lightbox"
+        >
+          <span data-close-icon aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn--secondary btn--sm" id="lightbox-prev">
+            Previous
+          </button>
+          <span id="lightbox-counter" style="font-size: var(--text-xs); color: var(--text-muted);"></span>
+          <button type="button" class="btn btn--secondary btn--sm" id="lightbox-next">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div class="modal" id="resume-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close="resume-modal"></div>
+    <div
+      class="modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-modal-title"
+    >
+      <div class="modal__header">
+        <div>
+          <h2 id="resume-modal-title">Resume Preview</h2>
+          <p style="font-size: var(--text-sm); margin: 0;">
+            If your browser does not embed PDFs inline, open it in a new tab below.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-modal-close="resume-modal"
+          aria-label="Close resume preview"
+        >
+          <span data-close-icon aria-hidden="true"></span>
+        </button>
+      </div>
+      <iframe
+        id="resume-viewer-frame"
+        class="resume-viewer-frame"
+        title="Lavanya Sachan Resume PDF Preview"
+      ></iframe>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem;">
+        <a
+          class="btn btn--primary btn--sm"
+          id="resume-modal-download"
+          href="#"
+          download="Lavanya_Sachan_Resume.pdf"
+        >
+          Download PDF
+        </a>
+        <a
+          class="btn btn--secondary btn--sm"
+          id="resume-modal-newtab"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open in New Tab
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="content/site.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

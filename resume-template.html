@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATS Resume Template — Lavanya Sachan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      color: #111827;
+      background: #f3f4f6;
+    }
+    .toolbar {
+      max-width: 800px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: #ffffff;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+    .toolbar button, .toolbar a {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #111827;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .toolbar a {
+      background: #ffffff;
+      color: #111827;
+    }
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 20pt;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 0 0 0.35rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .contact-line {
+      margin: 0;
+      font-size: 10pt;
+      color: #4b5563;
+    }
+    section {
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 0.2rem;
+    }
+    p { margin: 0 0 0.45rem; }
+    ul { margin: 0.25rem 0 0.5rem 1.2rem; padding: 0; }
+    li { margin-bottom: 0.25rem; }
+    .muted { color: #6b7280; font-style: italic; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; padding: 0.5in; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>ATS-Friendly Single-Page Resume Template</span>
+    <div style="display: flex; gap: 0.5rem;">
+      <a href="index.html#resume">Back to Portfolio</a>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="page" id="ats-resume"></main>
+
+  <script src="content/site.js"></script>
+  <script>
+    (function () {
+      var data = window.SITE_CONTENT;
+      var root = document.getElementById('ats-resume');
+      if (!data || !root) return;
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var contacts = [];
+      if (data.social.email) contacts.push(esc(data.social.email));
+      if (data.social.phone) contacts.push('Phone: ' + esc(data.social.phone));
+      if (data.social.linkedin) contacts.push('LinkedIn: ' + esc(data.social.linkedin));
+      if (data.social.github) contacts.push('GitHub: ' + esc(data.social.github));
+
+      var eduHtml = data.education.map(function (ed) {
+        return (
+          '<p><strong>' + esc(ed.degree) + '</strong> — ' + esc(ed.institution) +
+          (ed.university ? ' (' + esc(ed.university) + ')' : '') +
+          ' (Batch ' + esc(ed.batch) + ', ' + esc(ed.status) + ')</p>' +
+          '<p>Relevant Coursework: ' + esc(ed.coursework.join(', ')) + '</p>'
+        );
+      }).join('');
+
+      var skillsHtml = '<ul>' + data.skills.map(function (cat) {
+        return '<li><strong>' + esc(cat.category) + ':</strong> ' +
+          esc(cat.items.map(function (i) { return i.name; }).join(', ')) + '</li>';
+      }).join('') + '</ul>';
+
+      var hackHtml = '<ul>' + data.hackathons.map(function (h) {
+        return '<li><strong>' + esc(h.label) + ': ' + esc(h.name) + '</strong> (' + esc(h.year) + ')' +
+          ' — Project: ' + esc(h.projectName) + ' | Role: ' + esc(h.role) + ' | Achievement: ' + esc(h.achievement) + '</li>';
+      }).join('') + '</ul>';
+
+      var projHtml = '<ul>' + data.projects.map(function (p) {
+        return '<li><strong>' + esc(p.title) + '</strong> — ' + esc(p.description) +
+          ' (Tech: ' + esc(p.technologies.join(', ')) + ')</li>';
+      }).join('') + '</ul>';
+
+      var certHtml = data.certificates.length
+        ? '<ul>' + data.certificates.map(function (c) {
+            return '<li>' + esc(c.title) + ' — ' + esc(c.issuer) + ' (' + esc(c.date) + ')</li>';
+          }).join('') + '</ul>'
+        : '<p class="muted">Certificates &amp; achievements to be updated.</p>';
+
+      root.innerHTML =
+        '<header>' +
+          '<h1>' + esc(data.profile.name) + '</h1>' +
+          '<p class="subtitle">' + esc(data.profile.role) + ' | Batch ' + esc(data.profile.batch) + '</p>' +
+          '<p class="contact-line">' + (contacts.length ? contacts.join(' | ') : '<span class="muted">Contact details to be updated</span>') + '</p>' +
+        '</header>' +
+        '<section><h2>Professional Summary</h2><p>' + esc(data.resume.professionalSummary) + '</p></section>' +
+        '<section><h2>Education</h2>' + eduHtml + '</section>' +
+        '<section><h2>Technical Skills</h2>' + skillsHtml + '</section>' +
+        '<section><h2>Hackathon Experience</h2>' + hackHtml + '</section>' +
+        '<section><h2>Projects</h2>' + projHtml + '</section>' +
+        '<section><h2>Certifications &amp; Achievements</h2>' + certHtml + '</section>';
+    })();
+  </script>
+</body>
+</html>
